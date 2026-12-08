@@ -20,6 +20,11 @@ import {
 
 const LANGUAGE_STORAGE_KEY = 'destiny_classic_lang';
 
+type LightboxTarget =
+  | { kind: 'car'; id: string }
+  | { kind: 'study'; id: string }
+  | null;
+
 function getInitialLanguage(): Language {
   try {
     const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -34,7 +39,7 @@ function getInitialLanguage(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
-  const [lightboxItem, setLightboxItem] = useState<LightboxPayload | null>(null);
+  const [lightboxTarget, setLightboxTarget] = useState<LightboxTarget>(null);
   const [activeLegalDocId, setActiveLegalDocId] = useState<
     LegalDocument['id'] | null
   >(null);
@@ -55,24 +60,39 @@ export default function App() {
     setLang((prev) => (prev === 'fr' ? 'en' : 'fr'));
   };
 
+  let lightboxItem: LightboxPayload | null = null;
+  if (lightboxTarget?.kind === 'car') {
+    const car = content.cars.items.find((item) => item.id === lightboxTarget.id);
+    if (car) {
+      lightboxItem = {
+        title: `${car.name} — ${car.model}`,
+        subtitle: `${car.generation} · ${car.character}`,
+        image: car.image,
+        imageAlt: car.imageAlt,
+        description: car.narrative,
+      };
+    }
+  } else if (lightboxTarget?.kind === 'study') {
+    const study = content.projects.studies.find(
+      (item) => item.id === lightboxTarget.id
+    );
+    if (study) {
+      lightboxItem = {
+        title: study.title,
+        subtitle: `${study.categoryLabel} · ${study.location} · ${study.year}`,
+        image: study.image,
+        imageAlt: study.imageAlt,
+        description: study.editorialNote,
+      };
+    }
+  }
+
   const handleInspectCar = (car: CarProfile) => {
-    setLightboxItem({
-      title: `${car.name} — ${car.model}`,
-      subtitle: `${car.generation} · ${car.character}`,
-      image: car.image,
-      imageAlt: car.imageAlt,
-      description: car.narrative,
-    });
+    setLightboxTarget({ kind: 'car', id: car.id });
   };
 
   const handleSelectStudy = (study: ProjectStudy) => {
-    setLightboxItem({
-      title: study.title,
-      subtitle: `${study.categoryLabel} · ${study.location} · ${study.year}`,
-      image: study.image,
-      imageAlt: study.imageAlt,
-      description: study.editorialNote,
-    });
+    setLightboxTarget({ kind: 'study', id: study.id });
   };
 
   return (
@@ -101,7 +121,7 @@ export default function App() {
       <LightboxModal
         item={lightboxItem}
         closeLabel={content.modals.closeLightboxLabel}
-        onClose={() => setLightboxItem(null)}
+        onClose={() => setLightboxTarget(null)}
       />
 
       <LegalModal

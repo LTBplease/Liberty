@@ -22,7 +22,7 @@ export function Footer({ content, onOpenLegal }: FooterProps) {
               {content.brand.established}
             </p>
             <p className="mt-5 font-serif text-xl italic text-[#D8D0BF]">
-              « {content.brand.mainSlogan} »
+              {content.brand.mainSloganQuoted}
             </p>
           </div>
 

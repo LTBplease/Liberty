@@ -38,7 +38,7 @@ export function StorySection({ content }: StorySectionProps) {
             {/* Secondary Slogan Framed by Hairline Horizontal Rules */}
             <div className="mt-10 border-y border-[#B49A67]/60 py-6">
               <p className="font-serif text-2xl font-medium italic tracking-wide text-[#10291D] sm:text-3xl">
-                « {content.brand.secondarySlogan} »
+                {content.brand.secondarySloganQuoted}
               </p>
               <p className="mt-2 text-xs font-medium tracking-[0.22em] text-[#263D30] uppercase">
                 {content.story.ethosCaption}

@@ -51,7 +51,8 @@ export interface LocalizedContent {
   brand: {
     name: string;
     established: string;
-    mainSlogan: string;
+    mainSloganQuoted: string;
+    secondarySloganQuoted: string;
     secondarySlogan: string;
     locationPlaceholder: string;
     emailPlaceholder: string;
@@ -142,6 +143,8 @@ export interface LocalizedContent {
       confirmationBodyMiddle: string;
       confirmationBodySuffix: string;
       replyAddressLabel: string;
+      quoteOpen: string;
+      quoteClose: string;
       resetButton: string;
     };
   };
@@ -176,7 +179,8 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
     brand: {
       name: 'DESTINY CLASSIC',
       established: 'FONDÉ EN 2026 — BELGIQUE',
-      mainSlogan: "Préserver le passé. Conduire l'avenir.",
+      mainSloganQuoted: "« Préserver le passé. Conduire l'avenir. »",
+      secondarySloganQuoted: '« Passion. Précision. Préservation. »',
       secondarySlogan: 'Passion. Précision. Préservation.',
       locationPlaceholder: 'Belgique · Atelier Privé (Adresse indicative)',
       emailPlaceholder: 'contact@destinyclassic.be',
@@ -210,13 +214,13 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '01 · Héritage & Origine',
       heading: "L'Histoire derrière Destiny",
       paragraphs: [
-        'Fondée en Belgique en 2026, Destiny Classic est née d’une conviction discrète : les sensations de conduite les plus pures méritent d’être préservées, entretenues avec respect et transmises vers demain.',
-        'Notre esthétique puise directement dans l’âge d’or de l’automobile britannique — où les carrosseries vert anglais, les ateliers en bois patiné et les échappées champêtres incarnaient la grâce mécanique. Au cœur intime de Destiny Classic bat pourtant une passion fidèle pour la Mazda MX-5 : un roadster léger et sincère qui a su perpétuer l’âme des sportives anglaises classiques.',
-        'Ce qui a commencé par un attachement personnel à deux roadsters — Destiny et Liberty — s’est affirmé comme une identité automobile indépendante dédiée à l’artisanat, à la sobriété et à la culture authentique des passionnés.',
+        'Fondée en Belgique en 2026, Destiny Classic est née d’une conviction discrète : les expériences de conduite les plus pures méritent d’être préservées, entretenues avec soin et transmises vers demain.',
+        'Notre esthétique puise profondément dans l’âge d’or de l’automobile britannique — où les carrosseries vert anglais, les ateliers en bois chaleureux et les escapades champêtres incarnaient la grâce mécanique. Pourtant, au cœur personnel de Destiny Classic demeure une dévotion fidèle à la Mazda MX-5 : une biplace légère et sincère qui a perpétué l’âme du roadster britannique classique.',
+        'Ce qui a commencé par un lien personnel avec deux roadsters — Destiny et Liberty — s’est affirmé comme une identité automobile indépendante dédiée au savoir-faire, à la retenue visuelle et à la culture authentique des passionnés.',
       ],
       ethosCaption: 'Philosophie Fondatrice · Belgique',
       imageAlt:
-        "Atelier automobile patrimonial baigné de lumière naturelle, avec établi en bois huilé, manomètres anciens et outils à main",
+        'Atelier automobile patrimonial baigné de lumière naturelle, avec établi en bois huilé, manomètres anciens et outils à main',
       figureCaptionLeft: "Étude d'Atelier · Outils Traditionnels & Cadrans",
       figureCaptionRight: 'Visuel d’Archive',
     },
@@ -224,7 +228,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '02 · Disciplines Envisagées',
       heading: 'Notre Savoir-Faire',
       disclaimer:
-        'Destiny Classic façonne actuellement sa ligne directrice. Les cinq domaines ci-dessous présentent des activités automobiles potentielles à l’étude — exposées à titre de pistes futures et non comme des prestations commerciales actives.',
+        'Destiny Classic façonne actuellement la direction de son atelier. Les cinq catégories ci-dessous présentent des activités automobiles potentielles à l’étude — exposées comme des axes futurs plutôt que comme des services commerciaux actifs.',
       items: [
         {
           id: 'automotive-maintenance',
@@ -232,7 +236,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Entretien Automobile',
           categoryNote: 'Discipline proposée',
           summary:
-            'Soins saisonniers méthodiques, suivi des fluides et inspections préventives pensés pour des roadsters légers conservés en état de rouler.',
+            'Soins saisonniers méthodiques, suivi des fluides et inspections préventives conçus pour des roadsters classiques légers maintenus en état de rouler.',
           focusPoints: [
             'Contrôles mécaniques périodiques',
             'Préservation des fluides et joints d’origine',
@@ -245,10 +249,10 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Services Mécaniques',
           categoryNote: 'Discipline proposée',
           summary:
-            'Attention rigoureuse portée à la transmission, aux trains roulants et au freinage afin de préserver la précision analogique du châssis.',
+            'Attention rigoureuse portée à la transmission, aux suspensions et au freinage afin de préserver la précision analogique de la direction et l’équilibre routier.',
           focusPoints: [
-            'Géométrie et mise au point des suspensions',
-            'Fiabilisation moteur et refroidissement',
+            'Géométrie du châssis et remise à neuf des suspensions',
+            'Mise au point moteur et fiabilité du refroidissement',
             'Recherche de composants conformes à l’époque',
           ],
         },
@@ -258,11 +262,11 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Projets de Restauration',
           categoryNote: 'Discipline proposée',
           summary:
-            'Remise en valeur patiente et documentée de la carrosserie, des chromes et de l’habitacle — dans le respect des proportions d’origine.',
+            'Remise en valeur patiente et documentée de la carrosserie, des chromes et de l’habitacle — en honorant les proportions d’usine sans effacer le caractère.',
           focusPoints: [
-            'Soin respectueux de la carrosserie et des vernis',
-            'Cuirs classiques et boiseries d’habitacle',
-            'Réfection de la visserie et des garnitures',
+            'Soin respectueux de la carrosserie et des peintures',
+            'Détail des cuirs classiques et boiseries',
+            'Réfection de la quincaillerie et de la visserie',
           ],
         },
         {
@@ -271,11 +275,11 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Préparation de Véhicules',
           categoryNote: 'Discipline proposée',
           summary:
-            'Préparation soignée avant les balades touristiques, sorties en Ardenne ou présentations de collection, entre élégance et sérénité mécanique.',
+            'Préparation attentive avant les rallyes touristiques, les sorties de week-end en Ardenne ou les présentations concours, alliant prestance et fiabilité mécanique.',
           focusPoints: [
-            'Vérifications complètes avant grand tourisme',
+            'Vérifications de fiabilité avant grand tourisme',
             'Présentation intérieure et extérieure',
-            'Mise en hivernage et stockage soigné',
+            'Préparation au stockage saisonnier',
           ],
         },
         {
@@ -284,11 +288,11 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Conseil Automobile',
           categoryNote: 'Discipline proposée',
           summary:
-            'Accompagnement indépendant entre passionnés autour des roadsters de première et deuxième générations, de leur authenticité et de leur préservation.',
+            'Accompagnement indépendant entre passionnés explorant les roadsters de première et deuxième générations, leur authenticité et leurs priorités de préservation.',
           focusPoints: [
-            'Regard esthétique et technique pré-acquisition',
-            'Arbitrage entre préservation et restauration',
-            'Suivi de collection pour amateurs éclairés',
+            'Conseil visuel préalable à l’acquisition',
+            'Planification entre préservation et restauration',
+            'Accompagnement de collections de passionnés',
           ],
         },
       ],
@@ -297,7 +301,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '03 · Collection Personnelle',
       heading: 'Nos Voitures',
       intro:
-        'Deux Mazda MX-5 personnelles constituent le socle vivant de Destiny Classic — chacune incarnant un chapitre singulier du roadster analogique léger.',
+        'Deux Mazda MX-5 personnelles forment le socle vivant de Destiny Classic — chacune incarnant un chapitre singulier du grand tourisme analogique léger.',
       inspectButton: 'Voir la planche',
       inspectAriaPrefix: 'Inspecter la photographie de',
       items: [
@@ -317,7 +321,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
             { label: 'Rôle', value: 'Voiture Fondatrice' },
           ],
           narrative:
-            'L’éponyme de Destiny Classic. Habillée d’un profond British Racing Green rehaussé d’un habitacle beige chaleureux, Destiny incarne la sophistication feutrée des roadsters britanniques classiques interprétée avec la pureté mécanique japonaise. Taillée pour les départs à l’aube sur les pavés et vallées belges.',
+            'L’éponyme de Destiny Classic. Habillée d’un profond British Racing Green sur une sellerie tan chaleureuse, Destiny incarne la sophistication discrète des roadsters britanniques classiques interprétée avec la pureté mécanique japonaise. Conçue pour les départs paisibles à l’aube sur les pavés et vallées belges.',
         },
         {
           id: 'liberty-na',
@@ -327,7 +331,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           character: 'Blanc Ivoire · Phares Escamotables',
           image: CAR_LIBERTY_IMAGE,
           imageAlt:
-            'LIBERTY — Mazda MX-5 NA Blanc Ivoire à phares escamotables au bord d’une route forestière sinueuse en Ardenne',
+            'LIBERTY — Mazda MX-5 NA Blanc Ivoire à phares escamotables stationnée au bord d’une route forestière sinueuse en Ardenne',
           specs: [
             { label: 'Modèle', value: 'Mazda MX-5 (NA)' },
             { label: 'Teinte', value: 'Blanc Ivoire' },
@@ -335,7 +339,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
             { label: 'Rôle', value: 'Voiture de Collection Personnelle' },
           ],
           narrative:
-            'Avec ses phares escamotables emblématiques et son équilibre poids plume, Liberty célèbre la genèse du renouveau du roadster. Minimaliste, tactile et d’une sincérité rare sur les rubans d’asphalte forestiers, elle ancre l’attachement de la marque à la conduite pure.',
+            'Avec ses phares escamotables emblématiques et son équilibre poids plume, Liberty célèbre l’origine authentique du renouveau du roadster moderne. Minimaliste, tactile et profondément sincère sur l’asphalte sinueux des forêts, elle ancre l’engagement de la marque envers la conduite analogique pure.',
         },
       ],
     },
@@ -343,7 +347,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '04 · Monographie Visuelle',
       heading: 'Nos Projets',
       intro:
-        'Études photographiques choisies mettant en lumière les lignes classiques du roadster, le travail des matières et les routes de campagne belges.',
+        'Études photographiques choisies documentant les proportions des roadsters classiques, les habitacles tactiles et les routes de campagne belges.',
       filterAriaLabel: 'Filtrer les études du portfolio',
       categories: [
         { id: 'all', label: 'Tous' },
@@ -367,7 +371,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           caption:
             'Jante en bois chaleureux, cadrans analogiques et cuir surpiqué — le cœur sensoriel de tout roadster classique.',
           editorialNote:
-            'Une étude dédiée à la lisibilité ergonomique et aux matériaux nobles inspirés des grand tourisme britanniques du milieu du siècle. Chaque point de contact invite à une relation apaisée entre le conducteur et la mécanique.',
+            'Une étude visuelle de clarté ergonomique et de matériaux tactiles inspirée des grand tourisme britanniques du milieu du siècle. Chaque point de contact — volant, pommeau, cerclage de compteur — invite à une connexion apaisée entre conducteur et machine.',
           featured: true,
         },
         {
@@ -379,11 +383,11 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           year: '2026',
           image: HERO_IMAGE,
           imageAlt:
-            'Mazda MX-5 NA British Racing Green stationnée au lever du jour entre des murets de pierre sèche en campagne belge',
+            'Mazda MX-5 NA British Racing Green stationnée au lever du jour le long d’une route champêtre bordée de murets de pierre sèche',
           caption:
-            'Brume matinale entre murets de pierre sèche, là où la légèreté prime toujours sur la puissance brute.',
+            'Brume matinale entre murets de pierre sèche, là où l’équilibre de la légèreté compte davantage que la puissance brute.',
           editorialNote:
-            'Saisie aux premières lueurs du jour sur les petites routes belges. La silhouette d’une biplace ouverte bordée de chênes et de pierre moussue résume l’essence paisible de Destiny Classic.',
+            'Photographiée aux premières lueurs sur les petites routes de campagne belges. La silhouette d’une petite biplace ouverte entourée de pierre moussue et de chênes capture l’essence paisible de Destiny Classic.',
         },
         {
           id: 'study-atelier-bench',
@@ -394,11 +398,11 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           year: '2026',
           image: STORY_IMAGE,
           imageAlt:
-            'Établi en bois ancien garni de manomètres d’époque, clés et outils à main sous une verrière d’atelier',
+            'Établi d’atelier historique en bois garni de manomètres mécaniques d’époque, clés et outils à main sous la lumière naturelle',
           caption:
             'La patience mesurée en manomètres de laiton, bois huilé et attention mécanique sans précipitation.',
           editorialNote:
-            'La préservation authentique commence avant même le premier tour de clé. Notre regard rend hommage aux ateliers européens traditionnels où la lumière naturelle et le respect de l’ingénierie dictent le rythme.',
+            'La véritable préservation commence avant même qu’une clé ne tourne. Notre langage visuel rend hommage aux ateliers européens traditionnels où la propreté, la lumière du jour et le respect de l’ingénierie d’origine donnent le rythme.',
         },
         {
           id: 'study-autumn-touring',
@@ -411,9 +415,9 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           imageAlt:
             'Roadster deux places vert foncé négociant une courbe forestière automnale dans la brume matinale',
           caption:
-            'Dans la lignée des grandes campagnes sportives anglaises — air libre, asphalte humide et courbes intemporelles.',
+            'Inspirée des campagnes sportives britanniques historiques — grand air, asphalte humide et lignes intemporelles.',
           editorialNote:
-            'Inspirée par l’âge d’or photographique d’Aston Martin et de Jaguar, cette image salue la filiation directe reliant les roadsters britanniques classiques à la Mazda MX-5.',
+            'Puisant directement dans l’âge d’or photographique d’Aston Martin et de Jaguar, ce cadre honore la lignée ininterrompue reliant les roadsters britanniques du milieu du siècle à la Mazda MX-5.',
         },
       ],
     },
@@ -421,14 +425,14 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '05 · Communauté & Dialogue',
       heading: 'Nos Partenaires',
       paragraphs: [
-        'La préservation de la culture automobile classique s’épanouit grâce au partage de connaissances et au respect mutuel entre communautés passionnées. Destiny Classic ménage un espace sélectif pour de futures collaborations en Belgique et en Europe.',
-        'Aucun partenariat commercial officiel n’est annoncé à ce jour ; l’emplacement ci-contre est soigneusement réservé aux échanges communautaires à venir.',
+        'La préservation de la culture automobile classique s’épanouit grâce au partage de connaissances et au respect mutuel entre communautés de roadsters dédiées. Destiny Classic maintient un espace ouvert et sélectif pour de futures collaborations en Belgique et en Europe.',
+        'Aucun partenariat commercial officiel n’est annoncé pour le moment ; l’espace ci-contre est soigneusement préparé pour de prochains échanges communautaires.',
       ],
       cardKicker: 'Espace de Collaboration Préparé',
       cardStatus: 'Statut · Réservé',
       partnerName: 'Miata Planet',
       partnerDescription:
-        'Espace dédié réservé à d’éventuels échanges futurs avec Miata Planet autour de l’univers Mazda MX-5, du grand tourisme et du récit passionné. Toute collaboration reste soumise à confirmation et autorisation officielles.',
+        'Espace de présentation dédié réservé à d’éventuels échanges futurs avec Miata Planet autour de l’héritage Mazda MX-5, de la culture du grand tourisme et des récits de passionnés. Toute collaboration reste soumise à confirmation et autorisation officielles.',
       cardFooterLeft: 'Espace Communauté Passionnée',
       cardFooterRight: 'En attente d’autorisation',
     },
@@ -436,7 +440,7 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
       kicker: '06 · Correspondance',
       heading: 'Prendre Contact',
       intro:
-        'Que vous souhaitiez partager l’histoire d’une MX-5 classique, engager un dialogue éditorial ou échanger autour de la préservation automobile, nous lisons chaque message avec attention.',
+        'Que vous souhaitiez partager une histoire autour d’une MX-5 classique, explorer une conversation éditoriale ou présenter votre passion pour la préservation automobile, nous accueillons chaque message avec attention.',
       locationLabel: 'Localisation',
       emailLabel: 'Courriel (Indicatif)',
       phoneLabel: 'Téléphone (Indicatif)',
@@ -450,25 +454,27 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
         subjectOptions: [
           'Correspondance Générale',
           'Héritage Mazda MX-5',
-          'Échange & Collaboration',
+          'Collaboration Envisagée',
           'Éditorial & Presse',
         ],
         messageLabel: 'Message',
-        messagePlaceholder: "Partagez votre message, votre question ou l'histoire de votre roadster...",
+        messagePlaceholder: "Partagez vos pensées, votre question ou l'histoire de votre roadster...",
         originNote: 'Belgique · Fondé en 2026',
         submitButton: 'Envoyer le message',
-        confirmationTitle: 'Message Préparé',
+        confirmationTitle: 'Correspondance Préparée',
         confirmationBodyPrefix: 'Merci,',
-        confirmationBodyMiddle: 'Votre note concernant «',
-        confirmationBodySuffix: '» a bien été enregistrée dans cette session d’aperçu.',
+        confirmationBodyMiddle: 'Votre note concernant',
+        confirmationBodySuffix: 'a bien été enregistrée dans cette session d’aperçu.',
         replyAddressLabel: 'Adresse de réponse',
+        quoteOpen: '« ',
+        quoteClose: ' »',
         resetButton: 'Envoyer un autre message',
       },
     },
     footer: {
       navigationHeading: 'Navigation',
       links: [
-        { label: 'Notre Histoire', href: '#story' },
+        { label: 'Histoire', href: '#story' },
         { label: 'Savoir-faire', href: '#expertise' },
         { label: 'Nos Voitures', href: '#cars' },
         { label: 'Projets', href: '#projects' },
@@ -489,10 +495,10 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Mentions Légales',
           updated: 'Édition 2026 · Belgique',
           paragraphs: [
-            'Destiny Classic est une identité automobile indépendante créée en Belgique en 2026. Ce site présente la vision personnelle, la direction éditoriale et les roadsters associés au nom Destiny Classic.',
-            'L’ensemble des disciplines automobiles présentées dans la rubrique Savoir-Faire — entretien, services mécaniques, projets de restauration, préparation et conseil — constitue des axes envisagés et des concepts éditoriaux, et non des prestations commerciales confirmées.',
-            'La mention d’entités tierces, y compris l’espace réservé à Miata Planet, ne vaut ni partenariat confirmé, ni affiliation commerciale tant qu’aucune annonce officielle n’est publiée.',
-            'Les coordonnées affichées sur ce site font office d’informations indicatives en attente du lancement complet.',
+            'Destiny Classic est une identité automobile indépendante fondée en Belgique en 2026. Ce site présente la vision personnelle, la direction éditoriale et les roadsters patrimoniaux associés au nom Destiny Classic.',
+            'L’ensemble des activités automobiles proposées sur ce site — entretien, services mécaniques, projets de restauration, préparation de véhicules et conseil — représente des disciplines futures potentielles et des concepts éditoriaux plutôt que des offres commerciales confirmées.',
+            'Les références à des plateformes ou communautés tierces, y compris l’espace de collaboration dédié réservé à Miata Planet, ne constituent ni un partenariat confirmé, ni un aval, ni un accord commercial contraignant sauf annonce officielle.',
+            'Les coordonnées affichées sur ce site servent d’informations indicatives structurées dans l’attente du lancement public complet.',
           ],
         },
         'privacy-policy': {
@@ -500,9 +506,9 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
           title: 'Politique de Confidentialité',
           updated: 'Édition 2026 · Belgique',
           paragraphs: [
-            'Destiny Classic accorde la plus grande importance à la confidentialité de ses visiteurs. Les informations saisies dans le formulaire de contact sur cet aperçu sont traitées uniquement dans votre session locale afin d’illustrer la prise de contact.',
-            'Aucune donnée personnelle n’est vendue, transmise à des tiers publicitaires ni enregistrée sur un traceur externe. En cas d’ouverture d’activités formelles, une notice complète conforme au RGPD selon le droit belge et européen sera publiée ici.',
-            'Pour toute question relative aux échanges de la marque, vous pouvez utiliser le canal de contact présent sur cette page.',
+            'Destiny Classic respecte la vie privée de chaque visiteur et passionné d’automobile. Les informations soumises via le formulaire de contact sur ce site d’aperçu sont traitées uniquement au sein de votre session actuelle afin d’illustrer l’acheminement des demandes.',
+            'Aucune donnée personnelle n’est vendue, partagée avec des annonceurs tiers ni conservée dans des profils de suivi externes. Si des activités commerciales formelles venaient à débuter, une notice complète conforme au RGPD selon les droits belge et européen serait publiée ici.',
+            'Pour toute question concernant les communications de la marque ou la confidentialité, veuillez utiliser le canal de contact prévu sur cette page.',
           ],
         },
       },
@@ -515,7 +521,8 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
     brand: {
       name: 'DESTINY CLASSIC',
       established: 'EST. 2026 — BELGIUM',
-      mainSlogan: 'Preserving the past. Driving the future.',
+      mainSloganQuoted: '“Preserving the past. Driving the future.”',
+      secondarySloganQuoted: '“Passion. Precision. Preservation.”',
       secondarySlogan: 'Passion. Precision. Preservation.',
       locationPlaceholder: 'Belgium · Private Atelier (Address Placeholder)',
       emailPlaceholder: 'contact@destinyclassic.be',
@@ -801,13 +808,15 @@ export const CONTENT_BY_LANG: Record<Language, LocalizedContent> = {
         confirmationBodyMiddle: 'Your note regarding',
         confirmationBodySuffix: 'has been recorded in this preview session.',
         replyAddressLabel: 'Reply Address',
+        quoteOpen: '“',
+        quoteClose: '”',
         resetButton: 'Send Another Note',
       },
     },
     footer: {
       navigationHeading: 'Navigation',
       links: [
-        { label: 'Our Story', href: '#story' },
+        { label: 'Story', href: '#story' },
         { label: 'Expertise', href: '#expertise' },
         { label: 'Our Cars', href: '#cars' },
         { label: 'Projects', href: '#projects' },

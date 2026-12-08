@@ -4,7 +4,6 @@ import type { Language, LocalizedContent } from '../data/brandData';
 import {
   validateContactForm,
   type ContactFormErrors,
-  type ContactFormValues,
 } from '../utils/contactValidation';
 
 interface ContactSectionProps {
@@ -12,52 +11,63 @@ interface ContactSectionProps {
   content: LocalizedContent;
 }
 
-export function ContactSection({ lang, content }: ContactSectionProps) {
-  const defaultSubject = content.contact.form.subjectOptions[0];
+interface SubmittedInquiry {
+  name: string;
+  email: string;
+  subjectIndex: number;
+  message: string;
+}
 
-  const [values, setValues] = useState<ContactFormValues>({
-    name: '',
-    email: '',
-    subject: defaultSubject,
-    message: '',
-  });
+export function ContactSection({ lang, content }: ContactSectionProps) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subjectIndex, setSubjectIndex] = useState(0);
+  const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(
+  const [hasSubmittedError, setHasSubmittedError] = useState(false);
+  const [submittedData, setSubmittedData] = useState<SubmittedInquiry | null>(
     null
   );
 
+  const selectedSubject =
+    content.contact.form.subjectOptions[subjectIndex] ??
+    content.contact.form.subjectOptions[0];
+
+  // Re-translate active validation errors seamlessly if the user toggles VO <-> VF
   useEffect(() => {
-    setValues((prev) => ({
-      ...prev,
-      subject: content.contact.form.subjectOptions[0],
-    }));
-    setErrors({});
-  }, [lang, content.contact.form.subjectOptions]);
+    if (!hasSubmittedError) return;
+    const validation = validateContactForm(
+      { name, email, subject: selectedSubject, message },
+      lang
+    );
+    setErrors(validation.errors);
+  }, [lang, hasSubmittedError, name, email, selectedSubject, message]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const validation = validateContactForm(values, lang);
+    const validation = validateContactForm(
+      { name, email, subject: selectedSubject, message },
+      lang
+    );
 
     if (!validation.isValid) {
+      setHasSubmittedError(true);
       setErrors(validation.errors);
       return;
     }
 
+    setHasSubmittedError(false);
     setErrors({});
-    setSubmittedData(validation.sanitized);
-    setValues({
-      name: '',
-      email: '',
-      subject: defaultSubject,
-      message: '',
+    setSubmittedData({
+      name: validation.sanitized.name,
+      email: validation.sanitized.email,
+      subjectIndex,
+      message: validation.sanitized.message,
     });
-  };
-
-  const handleFieldChange = (field: keyof ContactFormValues, nextValue: string) => {
-    setValues((prev) => ({ ...prev, [field]: nextValue }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
-    }
+    setName('');
+    setEmail('');
+    setSubjectIndex(0);
+    setMessage('');
   };
 
   return (
@@ -171,7 +181,10 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#D8D0BF]">
                   {content.contact.form.confirmationBodyPrefix}{' '}
                   {submittedData.name}. {content.contact.form.confirmationBodyMiddle}{' '}
-                  <span className="text-[#F3EFE4]">{submittedData.subject}</span>{' '}
+                  <span className="text-[#F3EFE4]">
+                    {content.contact.form.subjectOptions[submittedData.subjectIndex] ??
+                      content.contact.form.subjectOptions[0]}
+                  </span>{' '}
                   {content.contact.form.confirmationBodySuffix}
                 </p>
 
@@ -181,7 +194,9 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                     {submittedData.email}
                   </p>
                   <p className="mt-2 italic text-[#D8D0BF]/80">
-                    « {submittedData.message} »
+                    {content.contact.form.quoteOpen}
+                    {submittedData.message}
+                    {content.contact.form.quoteClose}
                   </p>
                 </div>
 
@@ -210,8 +225,13 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                       name="name"
                       type="text"
                       autoComplete="name"
-                      value={values.name}
-                      onChange={(e) => handleFieldChange('name', e.target.value)}
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (errors.name) {
+                          setErrors((prev) => ({ ...prev, name: undefined }));
+                        }
+                      }}
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder={content.contact.form.namePlaceholder}
@@ -239,8 +259,13 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                       name="email"
                       type="email"
                       autoComplete="email"
-                      value={values.email}
-                      onChange={(e) => handleFieldChange('email', e.target.value)}
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) {
+                          setErrors((prev) => ({ ...prev, email: undefined }));
+                        }
+                      }}
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder={content.contact.form.emailPlaceholder}
@@ -267,16 +292,16 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                   <select
                     id="contact-subject"
                     name="subject"
-                    value={values.subject}
-                    onChange={(e) => handleFieldChange('subject', e.target.value)}
+                    value={subjectIndex}
+                    onChange={(e) => setSubjectIndex(Number(e.target.value))}
                     aria-invalid={Boolean(errors.subject)}
                     aria-describedby={
                       errors.subject ? 'contact-subject-error' : undefined
                     }
                     className="mt-2 min-h-[44px] w-full border border-[#F3EFE4]/20 bg-[#101010]/90 px-4 py-3 text-sm text-[#F3EFE4] transition-colors focus:border-[#B49A67] focus:outline-none"
                   >
-                    {content.contact.form.subjectOptions.map((option) => (
-                      <option key={option} value={option}>
+                    {content.contact.form.subjectOptions.map((option, idx) => (
+                      <option key={idx} value={idx}>
                         {option}
                       </option>
                     ))}
@@ -302,8 +327,13 @@ export function ContactSection({ lang, content }: ContactSectionProps) {
                     id="contact-message"
                     name="message"
                     rows={5}
-                    value={values.message}
-                    onChange={(e) => handleFieldChange('message', e.target.value)}
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (errors.message) {
+                        setErrors((prev) => ({ ...prev, message: undefined }));
+                      }
+                    }}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
                       errors.message ? 'contact-message-error' : undefined

@@ -47,13 +47,13 @@ export function HeroSection({ content }: HeroSectionProps) {
         />
 
         <p className="max-w-2xl font-serif text-2xl font-normal italic tracking-wide text-[#F3EFE4] text-balance sm:text-3xl">
-          « {content.brand.mainSlogan} »
+          {content.brand.mainSloganQuoted}
         </p>
 
         <div className="mt-10">
           <a
             href="#story"
-            className="inline-flex min-h-[48px] items-center justify-center border border-[#B49A67] bg-[#101010]/55 px-8 py-3.5 text-xs font-medium tracking-[0.22em] text-[#F3EFE4] uppercase backdrop-blur-sm transition-colors duration-200 hover:bg-[#B49A67] hover:text-[#101010] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67]"
+            className="inline-flex min-h-[48px] items-center justify-center border border-[#B49A67] bg-[#101010]/55 px-8 py-3.5 text-xs font-medium tracking-[0.22em] text-[#F3EFE4] uppercase backdrop-blur-sm transition-colors duration-200 hover:bg-[#B49A67] hover:text-[#101010] whitespace-nowrap sm:min-w-[272px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67]"
           >
             {content.hero.ctaLabel}
           </a>

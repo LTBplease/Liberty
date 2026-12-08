@@ -40,50 +40,50 @@ export function Navbar({ lang, content, onToggleLanguage }: NavbarProps) {
           : 'border-b border-transparent bg-gradient-to-b from-[#101010]/80 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-5 md:h-20 md:gap-8 md:px-10">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 lg:gap-6 lg:px-10">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#hero"
-          className="font-serif text-base font-semibold tracking-[0.2em] text-[#F3EFE4] uppercase whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67] sm:text-xl"
+          className="font-serif text-sm font-semibold tracking-[0.14em] text-[#F3EFE4] uppercase whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67] sm:text-lg sm:tracking-[0.2em] xl:text-xl"
         >
           {content.brand.name}
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
+        {/* Zone 2: Single-line navigation links on wide desktop */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-6 md:flex lg:gap-7"
+          className="hidden items-center justify-center gap-6 xl:flex xl:gap-7"
         >
           {content.nav.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="nav-link-underline text-xs font-medium tracking-[0.16em] text-[#F3EFE4]/90 uppercase transition-colors duration-150 hover:text-[#B49A67] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67]"
+              className="nav-link-underline text-xs font-medium tracking-[0.15em] text-[#F3EFE4]/90 uppercase transition-colors duration-150 hover:text-[#B49A67] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Zone 3: Easy-access Language Switch + Primary Action + Mobile Menu */}
-        <div className="flex items-center gap-2.5 shrink-0 md:gap-3">
+        {/* Zone 3: Always-visible Language Switch + Primary CTA + Drawer Toggle */}
+        <div className="flex items-center justify-end gap-2 shrink-0 sm:gap-3">
           <button
             type="button"
             onClick={onToggleLanguage}
             aria-label={content.nav.toggleAriaLabel}
             title={content.nav.toggleAriaLabel}
-            className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#F3EFE4]/25 bg-[#101010]/50 px-3 py-2 text-xs font-medium tracking-[0.14em] text-[#F3EFE4] uppercase transition-colors duration-150 hover:border-[#B49A67] hover:text-[#B49A67] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B49A67]"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 border border-[#F3EFE4]/25 bg-[#101010]/50 px-2.5 py-2 text-[11px] font-medium tracking-[0.12em] text-[#F3EFE4] uppercase transition-colors duration-150 hover:border-[#B49A67] hover:text-[#B49A67] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B49A67] sm:px-3 sm:text-xs sm:tracking-[0.14em] xl:min-w-[116px]"
           >
             <Globe className="h-3.5 w-3.5 text-[#B49A67]" aria-hidden="true" />
-            <span className="hidden lg:inline">
+            <span className="hidden xl:inline">
               {lang === 'fr' ? 'English' : 'Français'}
             </span>
-            <span className="lg:hidden">{content.nav.toggleButtonLabel}</span>
+            <span className="xl:hidden">{content.nav.toggleButtonLabel}</span>
           </button>
 
           <a
             href="#contact"
-            className="hidden min-h-[40px] items-center border border-[#B49A67]/70 px-5 py-2 text-xs font-medium tracking-[0.18em] text-[#F3EFE4] uppercase transition-colors duration-150 hover:bg-[#B49A67] hover:text-[#101010] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67] md:inline-flex"
+            className="inline-flex min-h-[40px] items-center justify-center border border-[#B49A67]/70 px-3 py-2 text-[11px] font-medium tracking-[0.14em] text-[#F3EFE4] uppercase transition-colors duration-150 hover:bg-[#B49A67] hover:text-[#101010] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B49A67] sm:min-w-[104px] sm:px-5 sm:text-xs sm:tracking-[0.18em]"
           >
             {content.nav.inquireLabel}
           </a>
@@ -96,19 +96,19 @@ export function Navbar({ lang, content, onToggleLanguage }: NavbarProps) {
             }
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
-            className="inline-flex h-11 w-11 items-center justify-center text-[#F3EFE4] transition-colors hover:text-[#B49A67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B49A67] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center text-[#F3EFE4] transition-colors hover:text-[#B49A67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B49A67] xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Tablet & Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile Navigation"
-          className="border-t border-[#B49A67]/20 bg-[#101010] px-6 py-6 md:hidden"
+          className="border-t border-[#B49A67]/20 bg-[#101010] px-6 py-6 xl:hidden"
         >
           <ul className="flex flex-col gap-1">
             {content.nav.links.map((link) => (
@@ -122,15 +122,6 @@ export function Navbar({ lang, content, onToggleLanguage }: NavbarProps) {
                 </a>
               </li>
             ))}
-            <li className="pt-4">
-              <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] w-full items-center justify-center border border-[#B49A67] px-5 py-3 text-xs font-medium tracking-[0.2em] text-[#F3EFE4] uppercase transition-colors hover:bg-[#B49A67] hover:text-[#101010]"
-              >
-                {content.nav.inquireLabel}
-              </a>
-            </li>
           </ul>
         </nav>
       )}
