@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface EditorialImageProps {
   src: string;
@@ -15,7 +16,12 @@ export function EditorialImage({
   aspectClassName = '',
   priority = false,
 }: EditorialImageProps) {
+  const resolvedSrc = resolveAssetUrl(src, import.meta.env.BASE_URL || '/');
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
 
   if (hasError) {
     return (
@@ -51,7 +57,7 @@ export function EditorialImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="eager"
