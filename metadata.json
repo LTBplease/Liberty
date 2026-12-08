@@ -1,0 +1,8 @@
+{
+  "name": "Destiny Classic",
+  "description": "Destiny Classic — Independent automotive heritage brand established in Belgium in 2026. Preserving the past. Driving the future.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
